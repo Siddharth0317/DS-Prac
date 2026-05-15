@@ -1,0 +1,92 @@
+Since your code uses import mpi.MPI;, you need MPJ Express or an equivalent Java MPI library. Normal Java alone cannot run it.
+
+Windows PowerShell
+
+Save your code in this file:
+C:\Users\s\Desktop\proj\ArraySumMPI.java
+
+Check Java:
+java -version
+javac -version
+
+If these commands work, continue.
+
+Download MPJ Express from:
+mpj-express.org
+
+Extract it to:
+C:\mpj
+
+After extracting, make sure this file exists:
+C:\mpj\lib\mpj.jar
+
+In PowerShell, run:
+$env:MPJ_HOME="C:\mpj"
+
+Then:
+$env:Path="$env:MPJ_HOME\bin;$env:Path"
+
+Go to your Java file folder:
+cd C:\Users\s\Desktop\proj
+
+Compile:
+javac -cp ".;$env:MPJ_HOME\lib\mpj.jar" ArraySumMPI.java
+
+Run:
+mpjrun.bat -np 2 ArraySumMPI
+
+Expected output:
+Global sum: 55
+
+If mpjrun.bat is not recognized, run:
+& "$env:MPJ_HOME\bin\mpjrun.bat" -np 2 ArraySumMPI
+
+
+Ubuntu Terminal
+
+Save your file as:
+~/proj/ArraySumMPI.java
+
+Install Java:
+sudo apt update
+sudo apt install openjdk-17-jdk
+
+Check Java:
+java -version
+javac -version
+
+Download MPJ Express from:
+mpj-express.org
+
+Extract it to your home folder and rename it to:
+~/mpj
+
+Your file should exist here:
+~/mpj/lib/mpj.jar
+
+Set MPJ variables:
+export MPJ_HOME=~/mpj
+export PATH=$MPJ_HOME/bin:$PATH
+
+Go to your project folder:
+cd ~/proj
+
+Compile:
+javac -cp .:$MPJ_HOME/lib/mpj.jar ArraySumMPI.java
+
+Run:
+mpjrun.sh -np 2 ArraySumMPI
+
+Expected output:
+Global sum: 55
+
+If mpjrun.sh does not work:
+$MPJ_HOME/bin/mpjrun.sh -np 2 ArraySumMPI
+
+One small exam-day memory trick:
+
+Windows classpath uses ;
+".;$env:MPJ_HOME\lib\mpj.jar"
+
+Ubuntu classpath uses :
+.:$MPJ_HOME/lib/mpj.jar
